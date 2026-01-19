@@ -1,644 +1,365 @@
 <!DOCTYPE html>
-<html lang="pl" class="scroll-smooth">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>X_FAZI | Architektura Cyfrowa & Systemy Premium</title>
+    <title>Zenith Portfolio | Alex Sterling</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #000000;
-            --text: #ffffff;
-            --border: rgba(255, 255, 255, 0.1);
-            --glass: rgba(255, 255, 255, 0.03);
-            --accent: #ffffff;
+            --fg: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
 
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg);
-            color: var(--text);
+            color: var(--fg);
+            margin: 0;
             overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
         }
 
-        .font-syncopate { font-family: 'Syncopate', sans-serif; }
-
-        /* Nawigacja */
-        .nav-luxury {
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            border: 1px solid var(--border);
-            border-radius: 9999px;
-            padding: 0.5rem 0.5rem 0.5rem 2.5rem;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
-
-        .nav-link {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.25em;
-            opacity: 0.4;
-            transition: opacity 0.4s ease;
-        }
-        .nav-link:hover { opacity: 1; }
-
-        /* Przyciski */
-        .btn-luxury {
-            background: #ffffff;
-            color: #000000;
-            font-weight: 900;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            padding: 1.25rem 2.5rem;
-            border-radius: 9999px;
-            font-size: 10px;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            border: 1px solid #ffffff;
-            cursor: pointer;
-        }
-        .btn-luxury:hover {
-            background: transparent;
-            color: #ffffff;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255,255,255,0.1);
-        }
-
-        .btn-cart-trigger {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: #ffffff;
-            color: #000000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.4s ease;
-            position: relative;
-        }
-        .btn-cart-trigger:hover {
-            transform: scale(1.1);
-            box-shadow: 0 0 30px rgba(255,255,255,0.2);
-        }
-
-        /* Karty Produktów */
-        .product-card {
-            background: var(--glass);
-            border: 1px solid var(--border);
-            border-radius: 3.5rem;
-            padding: 2rem;
-            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            flex-direction: column;
-        }
-        .product-card:hover {
-            border-color: rgba(255,255,255,0.3);
-            background: rgba(255,255,255,0.06);
-            transform: translateY(-15px);
-        }
-
-        .image-box {
-            width: 100%;
-            border-radius: 2.5rem;
-            overflow: hidden;
-            background: #0a0a0a;
-            aspect-ratio: 16/10;
-            margin-bottom: 2.5rem;
-        }
-        .image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .product-card:hover .image-box img {
-            transform: scale(1.1);
-        }
-
-        .tag-premium {
-            font-size: 9px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            padding: 8px 16px;
-            border-radius: 9999px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.5);
-        }
-
-        /* Sekcja Indywidualna */
-        .bespoke-section {
-            background: linear-gradient(145deg, #050505 0%, #000 100%);
-            border: 1px solid var(--border);
-            border-radius: 4rem;
-            padding: 5rem;
-            margin-top: 10rem;
-            position: relative;
-            overflow: hidden;
-        }
-        .bespoke-section::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0;
-            width: 40%; height: 100%;
-            background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.03), transparent 70%);
-            pointer-events: none;
-        }
-
-        /* Koszyk Overlay */
-        #cart-sidebar {
-            background: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(50px);
-            -webkit-backdrop-filter: blur(50px);
-            border-left: 1px solid var(--border);
-            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 200;
-        }
-
-        .cart-item-luxury {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.05);
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
             border-radius: 2rem;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            transition: all 0.4s ease;
-        }
-        .cart-item-luxury:hover {
-            border-color: rgba(255,255,255,0.2);
         }
 
-        /* Formularze */
-        .field-luxury {
-            background: #080808;
-            border: 1px solid #1a1a1a;
-            border-radius: 9999px;
-            padding: 1.25rem 2rem;
-            color: white;
-            width: 100%;
-            font-size: 14px;
-            outline: none;
-            transition: all 0.3s ease;
-        }
-        .field-luxury:focus {
-            border-color: white;
-            background: #0c0c0c;
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .stroke-text {
-            -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
-            color: transparent;
+        .text-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #444444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #000; }
-        ::-webkit-scrollbar-thumb { background: #fff; }
+        .rounded-full-important {
+            border-radius: 9999px !important;
+        }
 
-        .modal-open { overflow: hidden; }
-
-        /* Badge Koszyka */
-        .cart-badge {
-            position: absolute;
-            top: -2px;
-            right: -2px;
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
             background: #000;
-            color: #fff;
-            font-size: 9px;
-            font-weight: 900;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255,255,255,0.3);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+
+        /* Animations */
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal {
+            animation: reveal 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
         }
     </style>
 </head>
-<body class="selection:bg-white selection:text-black">
+<body>
+    <div id="root"></div>
 
-    <!-- Nawigacja -->
-    <header class="fixed top-10 left-0 w-full z-[100] flex justify-center px-6">
-        <nav class="nav-luxury flex items-center gap-12 max-w-6xl w-full justify-between">
-            <div class="flex items-center gap-10">
-                <a href="#" class="font-syncopate font-bold text-2xl tracking-tighter">X_FAZI</a>
-                <div class="h-6 w-[1px] bg-white/10 hidden md:block"></div>
-                <div class="hidden md:flex gap-10">
-                    <a href="#o-mnie" class="nav-link">O mnie</a>
-                    <a href="#katalog" class="nav-link">Systemy</a>
-                    <a href="#opinie" class="nav-link">Opinie</a>
-                </div>
-            </div>
-            
-            <div class="flex items-center gap-4">
-                <span class="text-[9px] font-black uppercase tracking-widest opacity-25 hidden lg:block">Konfiguruj Twoją Wizję</span>
-                <button onclick="toggleCart()" class="btn-cart-trigger group">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                    </svg>
-                    <span id="cart-count-badge" class="cart-badge hidden">0</span>
-                </button>
-            </div>
-        </nav>
-    </header>
+    <!-- Import Map for ESM Modules -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@19.0.0",
+        "react-dom": "https://esm.sh/react-dom@19.0.0",
+        "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+        "@google/genai": "https://esm.sh/@google/genai@1.37.0",
+        "htm": "https://esm.sh/htm@3.1.1"
+      }
+    }
+    </script>
 
-    <!-- Hero -->
-    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_70%)] pointer-events-none"></div>
-        <div data-aos="fade-up" data-aos-duration="1500">
-            <h2 class="text-[11px] font-black uppercase tracking-[1.4em] mb-10 opacity-30">Polska Architektura Cyfrowa</h2>
-            <h1 class="font-syncopate text-6xl md:text-[8.5rem] font-bold uppercase tracking-tighter mb-14 leading-none">
-                X_FAZI<br/><span class="stroke-text">STUDIO</span>
-            </h1>
-            <div class="flex flex-col sm:flex-row gap-8 justify-center items-center">
-                <a href="#katalog" class="btn-luxury px-14 py-6">Katalog Systemów</a>
-                <a href="#bespoke" class="text-[10px] font-black uppercase tracking-[0.4em] opacity-40 hover:opacity-100 transition-all">Indywidualne Wdrożenie &rarr;</a>
-            </div>
-        </div>
-    </section>
+    <script type="module">
+        import React, { useState, useEffect, useRef } from 'react';
+        import { createRoot } from 'react-dom/client';
+        import htm from 'htm';
+        import { GoogleGenAI } from '@google/genai';
 
-    <!-- O Mnie -->
-    <section id="o-mnie" class="py-64 bg-[#020202]">
-        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-32 items-center">
-            <div class="relative group" data-aos="fade-right">
-                <div class="rounded-[3.5rem] overflow-hidden aspect-[4/5] shadow-[0_50px_100px_rgba(0,0,0,0.8)]">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" alt="X_FAZI Architect">
-                </div>
-                <div class="absolute -bottom-10 -left-10 bg-white p-12 rounded-[2.5rem] hidden xl:block shadow-2xl">
-                    <p class="text-black font-syncopate text-4xl font-bold">X_FAZI</p>
-                    <p class="text-black text-[10px] font-black uppercase tracking-widest opacity-40">Digital Lead Architect</p>
-                </div>
-            </div>
-            <div data-aos="fade-left">
-                <span class="text-[11px] font-black uppercase tracking-[0.6em] text-zinc-600 block mb-8">Inżynieria Elegancji</span>
-                <h2 class="font-syncopate text-5xl md:text-6xl font-bold uppercase mb-12 leading-tight">Mniej znaczy<br/><span class="stroke-text">Więcej.</span></h2>
-                <p class="text-2xl text-zinc-400 font-light leading-relaxed mb-16">
-                    Projektuję monumenty cyfrowe dla marek, które rozumieją wartość detalu. Moje systemy to nie tylko kod – to przemyślana architektura doznań, szybkość, która nie zna kompromisów i estetyka, która wyznacza trendy.
-                </p>
-                <div class="flex gap-16">
-                    <div class="border-l border-white/10 pl-10">
-                        <span class="font-syncopate text-5xl font-bold block mb-2">12+</span>
-                        <p class="text-[10px] uppercase font-bold tracking-widest opacity-30">Lat Doświadczenia</p>
-                    </div>
-                    <div class="border-l border-white/10 pl-10">
-                        <span class="font-syncopate text-5xl font-bold block mb-2">250+</span>
-                        <p class="text-[10px] uppercase font-bold tracking-widest opacity-30">Wdrożeń Premium</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        const html = htm.bind(React.createElement);
 
-    <!-- Katalog Systemów -->
-    <section id="katalog" class="py-64 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="mb-48 text-center" data-aos="fade-up">
-                <h2 class="font-syncopate text-5xl md:text-8xl font-bold uppercase mb-10 leading-none">KATALOG <br/><span class="stroke-text">SYSTEMÓW</span></h2>
-                <p class="text-zinc-600 text-[12px] font-black uppercase tracking-[1.2em]">Fundamenty Twojej Dominacji w Sieci</p>
-            </div>
-
-            <div id="catalog-grid" class="grid lg:grid-cols-3 gap-16">
-                <!-- Generowane przez JS -->
-            </div>
-
-            <!-- Bespoke Section -->
-            <div id="bespoke" class="bespoke-section" data-aos="fade-up">
-                <div class="grid lg:grid-cols-2 gap-32 items-center">
-                    <div>
-                        <span class="text-[11px] font-black uppercase tracking-[0.6em] text-zinc-600 block mb-10">Indywidualne Systemy SaaS & E-commerce</span>
-                        <h2 class="font-syncopate text-5xl font-bold uppercase mb-12 leading-tight">Własna <br/><span class="stroke-text">Wizja.</span></h2>
-                        <p class="text-xl text-zinc-500 font-light leading-relaxed mb-16">
-                            Gdy standardy katalogowe to za mało, wkraczamy w fazę Bespoke. Projektujemy od podstaw unikalne systemy e-commerce, platformy społecznościowe i zaawansowane narzędzia biznesowe SaaS.
-                        </p>
-                        <div class="grid sm:grid-cols-2 gap-8 mb-16">
-                            <div class="flex items-center gap-5 text-[11px] font-bold uppercase tracking-widest text-zinc-300"><div class="w-3 h-3 rounded-full bg-white"></div> Unikalne UX/UI</div>
-                            <div class="flex items-center gap-5 text-[11px] font-bold uppercase tracking-widest text-zinc-300"><div class="w-3 h-3 rounded-full bg-white"></div> Architektura Cloud</div>
-                            <div class="flex items-center gap-5 text-[11px] font-bold uppercase tracking-widest text-zinc-300"><div class="w-3 h-3 rounded-full bg-white"></div> Integracje AI</div>
-                            <div class="flex items-center gap-5 text-[11px] font-bold uppercase tracking-widest text-zinc-300"><div class="w-3 h-3 rounded-full bg-white"></div> Support 24/7</div>
-                        </div>
-                        <button onclick="addToCart('sys_bespoke')" class="btn-luxury px-16 py-7">Konfiguruj Projekt Indywidualny</button>
-                    </div>
-                    <div class="rounded-[3rem] overflow-hidden aspect-square shadow-2xl group">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Bespoke Project">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Opinie -->
-    <section id="opinie" class="py-64 bg-[#020202]">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="font-syncopate text-5xl font-bold uppercase text-center mb-48 tracking-tighter">OPINIE <br/><span class="stroke-text">KLIENTÓW</span></h2>
-            <div class="grid md:grid-cols-3 gap-16">
-                <div class="p-16 border border-white/5 rounded-[4rem] bg-white/[0.01] hover:bg-white/[0.03] transition-all duration-500" data-aos="fade-up">
-                    <p class="text-2xl italic text-zinc-400 mb-14 leading-relaxed">"System Monolith S1 zmienił całkowicie naszą konwersję. FAZI to nie tylko dev, to strateg marki."</p>
-                    <div class="flex items-center gap-6">
-                        <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center font-bold text-black text-xs">MV</div>
-                        <div>
-                            <p class="font-bold text-[11px] uppercase tracking-widest">Marcus Vane</p>
-                            <p class="text-[10px] text-zinc-700 uppercase">CEO, Global Nexus</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-16 border border-white/5 rounded-[4rem] bg-white/[0.01] hover:bg-white/[0.03] transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
-                    <p class="text-2xl italic text-zinc-400 mb-14 leading-relaxed">"Dbałość o detale i szybkość działania systemu Void Commerce przerosły nasze najśmielsze oczekiwania."</p>
-                    <div class="flex items-center gap-6">
-                        <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center font-bold text-black text-xs">ER</div>
-                        <div>
-                            <p class="font-bold text-[11px] uppercase tracking-widest">Elena Rossi</p>
-                            <p class="text-[10px] text-zinc-700 uppercase">Art Director, Milano</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="p-16 border border-white/5 rounded-[4rem] bg-white/[0.01] hover:bg-white/[0.03] transition-all duration-500" data-aos="fade-up" data-aos-delay="400">
-                    <p class="text-2xl italic text-zinc-400 mb-14 leading-relaxed">"Współpraca z FAZI to gwarancja najwyższej jakości. Systemy, które buduje, to po prostu sztuka użytkowa."</p>
-                    <div class="flex items-center gap-6">
-                        <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center font-bold text-black text-xs">JK</div>
-                        <div>
-                            <p class="font-bold text-[11px] uppercase tracking-widest">Jan Kowalski</p>
-                            <p class="text-[10px] text-zinc-700 uppercase">Founder, TechFlow</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stopka -->
-    <footer class="py-40 border-t border-white/5 text-center bg-black">
-        <h2 class="font-syncopate text-4xl font-bold uppercase mb-20">X_FAZI</h2>
-        <div class="flex flex-wrap justify-center gap-16 text-[11px] font-black uppercase tracking-[0.4em] opacity-30 mb-20">
-            <a href="#" class="hover:opacity-100 transition-opacity">Instagram</a>
-            <a href="#" class="hover:opacity-100 transition-opacity">LinkedIn</a>
-            <a href="#" class="hover:opacity-100 transition-opacity">Twitter</a>
-        </div>
-        <p class="text-[11px] text-zinc-800 uppercase tracking-[0.6em]">&copy; 2025 X_FAZI STUDIO. Architektura Cyfrowa.</p>
-    </footer>
-
-    <!-- Koszyk Sidebar -->
-    <div id="cart-sidebar" class="fixed top-0 right-0 h-screen w-full md:w-[600px] transform translate-x-full p-16 overflow-y-auto">
-        <div class="flex justify-between items-center mb-24">
-            <h2 class="font-syncopate text-2xl font-bold uppercase tracking-tighter">Twoja Konfiguracja</h2>
-            <button onclick="toggleCart()" class="text-[11px] font-black uppercase tracking-widest opacity-40 hover:opacity-100">Zamknij</button>
-        </div>
+        // --- KONFIGURACJA I DANE ---
+        const USER_NAME = "Alex Sterling";
+        const USER_TITLE = "Główny Programista Full-Stack i Projektant UI/UX";
         
-        <div id="cart-items" class="space-y-12 mb-32">
-            <!-- Dynamicznie wypełniane -->
-        </div>
+        const CONTACT_INFO = {
+            email: "kontakt@alexsterling.pl",
+            phone: "+48 500 600 700",
+            location: "Warszawa, Polska",
+            github: "github.com/asterling",
+            linkedin: "linkedin.com/in/asterling"
+        };
 
-        <div id="cart-footer" class="hidden border-t border-white/10 pt-16">
-            <div class="flex justify-between items-baseline mb-14">
-                <span class="text-[11px] font-bold uppercase tracking-widest opacity-40">Łączna Kwota Inwestycji</span>
-                <span id="cart-total" class="text-5xl font-bold font-syncopate">0 PLN</span>
-            </div>
-            <button onclick="openCheckout()" class="btn-luxury w-full py-8 text-[11px]">Przejdź do Finalizacji Projektu</button>
-            <p class="text-center text-[9px] uppercase tracking-widest opacity-20 mt-8">Bezpieczna autoryzacja FAZI_GATEWAY</p>
-        </div>
-    </div>
-
-    <!-- Terminal Płatniczy -->
-    <div id="checkout-modal" class="fixed inset-0 z-[300] hidden bg-black flex items-center justify-center p-4">
-        <div class="max-w-5xl w-full border border-white/10 rounded-[4.5rem] overflow-hidden grid md:grid-cols-2 shadow-[0_100px_200px_rgba(0,0,0,0.9)]">
-            <div class="p-20 bg-[#020202] border-r border-white/10">
-                <h3 class="font-syncopate text-[11px] font-bold mb-16 uppercase tracking-widest opacity-40">Manifest Zamówienia</h3>
-                <div id="checkout-summary-list" class="space-y-10 mb-24"></div>
-                <div class="border-t border-white/10 pt-14 flex justify-between items-center">
-                    <span class="text-[11px] font-bold uppercase tracking-widest opacity-40">Suma Brutto</span>
-                    <span id="checkout-total" class="text-5xl font-bold font-syncopate">0 PLN</span>
-                </div>
-            </div>
-            <div class="p-20 bg-black relative">
-                <button onclick="closeCheckout()" class="absolute top-12 right-12 text-3xl font-light opacity-30 hover:opacity-100">&times;</button>
-                <div id="payment-form">
-                    <h3 class="text-4xl font-bold mb-16 uppercase tracking-tight">Terminal</h3>
-                    <div class="space-y-12">
-                        <div class="flex border border-white/10 rounded-full p-1.5 bg-zinc-950">
-                            <button onclick="selectMethod('blik')" id="method-blik" class="flex-1 py-5 text-[10px] font-bold uppercase rounded-full bg-white text-black transition-all">Blik</button>
-                            <button onclick="selectMethod('card')" id="method-card" class="flex-1 py-5 text-[10px] font-bold uppercase rounded-full hover:bg-white/10 transition-all text-white">Karta</button>
-                        </div>
-                        
-                        <div class="space-y-6">
-                            <input type="email" id="customer-email" class="field-luxury" placeholder="E-mail dla dokumentacji technicznej">
-                        </div>
-
-                        <div id="blik-box" class="space-y-8 text-center">
-                            <p class="text-[10px] font-black uppercase tracking-widest opacity-40">Wprowadź 6-cyfrowy kod BLIK</p>
-                            <input type="text" id="blik-code" maxlength="6" class="bg-transparent border-b-2 border-white/10 py-8 w-full text-center text-7xl font-syncopate tracking-[0.4em] focus:border-white outline-none transition-all placeholder-zinc-900" placeholder="000000">
-                        </div>
-
-                        <div id="card-box" class="hidden space-y-6">
-                            <input type="text" id="card-num" class="field-luxury" placeholder="Numer Karty">
-                            <div class="grid grid-cols-2 gap-6">
-                                <input type="text" id="card-exp" class="field-luxury" placeholder="MM/RR">
-                                <input type="text" id="card-cvc" class="field-luxury" placeholder="CVC">
-                            </div>
-                        </div>
-
-                        <button onclick="processPayment()" id="pay-btn" class="btn-luxury w-full py-8 text-[11px]">Zatwierdź Płatność</button>
-                    </div>
-                </div>
-
-                <div id="success-view" class="hidden text-center py-24">
-                    <div class="w-24 h-24 border-2 border-white rounded-full flex items-center justify-center mx-auto mb-12">
-                        <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M5 13l4 4L19 7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <h4 class="font-syncopate text-4xl font-bold mb-8 uppercase">ZATWIERDZONO</h4>
-                    <p class="text-zinc-500 mb-20 text-lg leading-relaxed px-10">System został pomyślnie zarezerwowany w naszej bazie. Nasz architekt skontaktuje się z Tobą w ciągu 1 godziny.</p>
-                    <button onclick="location.reload()" class="btn-luxury px-12">Powrót do Studia</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        const products = [
-            { 
-                id: 's1', 
-                name: 'MONOLITH S1', 
-                price: 50, 
-                img: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=1200', 
-                tags: ['Biznes', 'Luksus'],
-                desc: 'Minimalistyczny system dla marek, które chcą podkreślić swój autorytet. Skupienie na typografii, kinowej animacji i błyskawicznym ładowaniu.'
+        const PROJECTS = [
+            {
+                id: "1",
+                title: "Platforma Nexus",
+                desc: "Ekosystem e-commerce nowej generacji z czasem reakcji poniżej 100ms.",
+                tags: ["Next.js", "Rust", "Tailwind"],
+                img: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&w=800&q=80"
             },
-            { 
-                id: 's2', 
-                name: 'VOID COMMERCE', 
-                price: 100, 
-                img: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200', 
-                tags: ['Sklep', 'High-End'],
-                desc: 'Architektura e-commerce w modelu Headless. Gwarancja najwyższej wydajności, unikalnego UX i bezpieczeństwa transakcji.'
+            {
+                id: "2",
+                title: "Aether Analytics",
+                desc: "Wizualizacja danych w czasie rzeczywistym dla instytucji finansowych.",
+                tags: ["React", "Go", "D3.js"],
+                img: "https://images.unsplash.com/photo-1551288049-bbda1825d71c?auto=format&fit=crop&w=800&q=80"
             },
-            { 
-                id: 's3', 
-                name: 'NEURAL DASH', 
-                price: 150, 
-                img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200', 
-                tags: ['AI', 'SaaS'],
-                desc: 'Rozbudowany system zarządzania w chmurze. Wykorzystuje silniki AI do wizualizacji danych w czasie rzeczywistym i automatyzacji procesów.'
-            },
-            { 
-                id: 'sys_bespoke', 
-                name: 'PROJEKT BESPOKE', 
-                price: 200, 
-                img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200', 
-                tags: ['Custom', 'Unlimited'],
-                desc: 'Kompletna wolność projektowa. System tworzony od zera, dopasowany do specyficznych potrzeb Twojego biznesu i skali operacyjnej.'
+            {
+                id: "3",
+                title: "Solaris App",
+                desc: "Aplikacja mobilna do zarządzania inteligentnym domem.",
+                tags: ["React Native", "Node.js", "IoT"],
+                img: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=800&q=80"
             }
         ];
 
-        let cart = [];
+        const PRICING = [
+            { name: "Wizytówka", price: "4 500 zł", features: ["1 Strona", "SEO", "Hosting", "Wsparcie 30 dni"] },
+            { name: "Biznes", price: "9 000 zł", features: ["Wielostronicowa", "CMS", "Animacje", "Wsparcie 60 dni"], popular: true },
+            { name: "Premium", price: "od 20 000 zł", features: ["Custom Web App", "Integracje API", "Kod na wyłączność", "Wsparcie 1 rok"] }
+        ];
 
-        function renderProjects() {
-            document.getElementById('catalog-grid').innerHTML = products.filter(p => p.id !== 'sys_bespoke').map(p => `
-                <div class="product-card group" data-aos="fade-up">
-                    <div class="image-box">
-                        <img src="${p.img}" alt="${p.name}">
-                    </div>
-                    
-                    <div class="flex gap-3 mb-10">
-                        ${p.tags.map(t => `<span class="tag-premium">${t}</span>`).join('')}
-                    </div>
+        const SYSTEM_PROMPT = `
+        Jesteś wirtualnym asystentem Alexa Sterlinga, eksperta od stron internetowych.
+        Twoim zadaniem jest pomoc klientom w zrozumieniu oferty Alexa.
+        
+        Dane:
+        - Imię: ${USER_NAME}
+        - Tytuł: ${USER_TITLE}
+        - Ceny: ${PRICING.map(p => `${p.name}: ${p.price}`).join(', ')}
+        - Kontakt: Email: ${CONTACT_INFO.email}, Telefon: ${CONTACT_INFO.phone}, Lokalizacja: ${CONTACT_INFO.location}
+        
+        Instrukcje:
+        1. Odpowiadaj zawsze po polsku.
+        2. Bądź profesjonalny, konkretny i minimalistyczny w wypowiedziach.
+        3. Jeśli ktoś pyta o ceny, wymień pakiety.
+        4. Jeśli ktoś chce zlecić projekt, skieruj go do sekcji kontakt lub podaj email.
+        5. Używaj formatowania Markdown (pogrubienia, listy).
+        `;
 
-                    <div class="flex-grow">
-                        <h3 class="font-syncopate text-3xl font-bold uppercase mb-8 tracking-tight">${p.name}</h3>
-                        <p class="text-zinc-500 text-base mb-14 leading-relaxed font-light">${p.desc}</p>
-                    </div>
-                    
-                    <div class="pt-10 border-t border-white/5 flex justify-between items-center">
-                        <div>
-                            <p class="text-[9px] font-black uppercase opacity-20 tracking-widest mb-2">Inwestycja</p>
-                            <span class="text-3xl font-bold font-syncopate">${p.price} <small class="text-xs opacity-40">PLN</small></span>
-                        </div>
-                        <button onclick="addToCart('${p.id}')" class="btn-luxury !px-10 !py-4 !text-[9px]">Konfiguruj</button>
-                    </div>
-                </div>
-            `).join('');
-        }
+        // --- KOMPONENTY ---
 
-        function toggleCart() { 
-            const sidebar = document.getElementById('cart-sidebar');
-            sidebar.classList.toggle('translate-x-full'); 
-        }
+        const GlassCard = ({ children, className = "", style = {} }) => html`
+            <div className="glass p-8 group transition-all duration-700 hover:bg-white/[0.05] hover:border-white/20 ${className}" style=${style}>
+                ${children}
+            </div>
+        `;
 
-        function addToCart(id) {
-            const product = products.find(p => p.id === id);
-            if (!cart.find(i => i.id === id)) {
-                cart.push({ ...product, domainName: '', domainType: 'free' });
-                updateCartUI();
-            }
-            if(document.getElementById('cart-sidebar').classList.contains('translate-x-full')) toggleCart();
-        }
+        const Chatbot = () => {
+            const [open, setOpen] = useState(false);
+            const [msgs, setMsgs] = useState([{ role: 'model', content: "Witaj w Zenith. W czym mogę Ci dzisiaj pomóc?" }]);
+            const [input, setInput] = useState('');
+            const [loading, setLoading] = useState(false);
+            const scrollRef = useRef(null);
 
-        function updateCartUI() {
-            const badge = document.getElementById('cart-count-badge');
-            badge.innerText = cart.length;
-            badge.classList.toggle('hidden', cart.length === 0);
-            
-            const total = cart.reduce((acc, item) => acc + item.price + (item.domainType === 'own' ? 500 : 0), 0);
-            document.getElementById('cart-total').innerText = total + " PLN";
+            useEffect(() => { scrollRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs]);
 
-            const container = document.getElementById('cart-items');
-            if (cart.length === 0) {
-                container.innerHTML = `<p class="text-center opacity-20 py-32 uppercase text-[11px] font-black tracking-widest">Twoja konfiguracja jest pusta</p>`;
-                document.getElementById('cart-footer').classList.add('hidden');
-            } else {
-                document.getElementById('cart-footer').classList.remove('hidden');
-                container.innerHTML = cart.map(item => `
-                    <div class="cart-item-luxury space-y-10">
-                        <div class="flex justify-between items-center">
-                            <h4 class="font-bold uppercase text-lg tracking-widest">${item.name}</h4>
-                            <button onclick="removeItem('${item.id}')" class="opacity-20 hover:opacity-100 text-4xl font-light">&times;</button>
-                        </div>
-                        
-                        <div class="space-y-5">
-                            <label class="text-[10px] font-black uppercase tracking-[0.2em] opacity-30 ml-4">Infrastruktura Adresowa</label>
-                            <div class="grid grid-cols-2 gap-4">
-                                <button onclick="updateDomain('${item.id}', 'free')" class="py-4 border ${item.domainType === 'free' ? 'border-white bg-white text-black' : 'border-white/10 opacity-30'} rounded-full text-[9px] font-black uppercase transition-all">Subdomena FAZI</button>
-                                <button onclick="updateDomain('${item.id}', 'own')" class="py-4 border ${item.domainType === 'own' ? 'border-white bg-white text-black' : 'border-white/10 opacity-30'} rounded-full text-[9px] font-black uppercase transition-all">Własna .pl / .com (+500)</button>
+            const sendMessage = async () => {
+                if (!input.trim() || loading) return;
+                const userText = input;
+                setInput('');
+                setMsgs(prev => [...prev, { role: 'user', content: userText }]);
+                setLoading(true);
+
+                try {
+                    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+                    const response = await ai.models.generateContent({
+                        model: 'gemini-3-flash-preview',
+                        contents: [
+                            ...msgs.map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.content }] })),
+                            { role: 'user', parts: [{ text: userText }] }
+                        ],
+                        config: { systemInstruction: SYSTEM_PROMPT }
+                    });
+                    setMsgs(prev => [...prev, { role: 'model', content: response.text }]);
+                } catch (e) {
+                    setMsgs(prev => [...prev, { role: 'model', content: "Przepraszam, wystąpił problem z połączeniem. Spróbuj później." }]);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            return html`
+                <div className="fixed bottom-8 right-8 z-50 flex flex-col items-end">
+                    ${open && html`
+                        <div className="mb-6 w-80 sm:w-[400px] h-[500px] glass-dark rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-10">
+                            <div className="p-6 border-b border-white/5 flex justify-between items-center">
+                                <span className="font-bold text-xs uppercase tracking-widest opacity-40">Asystent Zenith</span>
+                                <button onClick=${() => setOpen(false)} className="opacity-40 hover:opacity-100"><i className="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+                                ${msgs.map((m, i) => html`
+                                    <div key=${i} className="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+                                        <div className="max-w-[85%] p-4 rounded-[1.5rem] text-sm leading-relaxed ${m.role === 'user' ? 'bg-white text-black' : 'bg-white/5 border border-white/10'}">
+                                            ${m.content}
+                                        </div>
+                                    </div>
+                                `)}
+                                ${loading && html`<div className="text-xs opacity-30 animate-pulse">Zenith myśli...</div>`}
+                                <div ref=${scrollRef}></div>
+                            </div>
+                            <div className="p-4 border-t border-white/5">
+                                <div className="flex gap-2">
+                                    <input value=${input} onChange=${e => setInput(e.target.value)} onKeyPress=${e => e.key === 'Enter' && sendMessage()} placeholder="Zadaj pytanie..." className="flex-1 bg-white/5 border border-white/10 rounded-full px-5 py-3 text-sm focus:outline-none focus:border-white/30" />
+                                    <button onClick=${sendMessage} className="w-11 h-11 bg-white text-black rounded-full flex items-center justify-center hover:scale-105 transition-transform"><i className="fa-solid fa-arrow-up"></i></button>
+                                </div>
                             </div>
                         </div>
-
-                        <input type="text" oninput="updateItemName('${item.id}', this.value)" value="${item.domainName}" class="field-luxury" placeholder="Wpisz pożądany adres domeny">
-                    </div>
-                `).join('');
-            }
-        }
-
-        function updateItemName(id, val) { 
-            const i = cart.find(x => x.id === id); 
-            if(i) i.domainName = val; 
-        }
-
-        function updateDomain(id, type) { 
-            const i = cart.find(x => x.id === id); 
-            if(i) { 
-                i.domainType = type; 
-                updateCartUI(); 
-            } 
-        }
-
-        function removeItem(id) { 
-            cart = cart.filter(i => i.id !== id); 
-            updateCartUI(); 
-        }
-
-        function selectMethod(m) {
-            const isBlik = m === 'blik';
-            document.getElementById('method-blik').className = isBlik ? 'flex-1 py-5 text-[10px] font-bold uppercase rounded-full bg-white text-black transition-all' : 'flex-1 py-5 text-[10px] font-bold uppercase rounded-full hover:bg-white/10 transition-all text-white';
-            document.getElementById('method-card').className = !isBlik ? 'flex-1 py-5 text-[10px] font-bold uppercase rounded-full bg-white text-black transition-all' : 'flex-1 py-5 text-[10px] font-bold uppercase rounded-full hover:bg-white/10 transition-all text-white';
-            document.getElementById('blik-box').classList.toggle('hidden', !isBlik);
-            document.getElementById('card-box').classList.toggle('hidden', isBlik);
-        }
-
-        function openCheckout() {
-            for(let i of cart) { 
-                if(!i.domainName) return alert("Wprowadź docelową domenę przed przejściem do terminala!"); 
-            }
-            const total = cart.reduce((acc, item) => acc + item.price + (item.domainType === 'own' ? 500 : 0), 0);
-            document.querySelectorAll('#checkout-total').forEach(e => e.innerText = total + " PLN");
-            document.getElementById('checkout-summary-list').innerHTML = cart.map(i => `
-                <div class="flex justify-between items-center border-b border-white/5 pb-8">
-                    <div>
-                        <p class="font-bold text-sm uppercase tracking-widest">${i.name}</p>
-                        <p class="text-[10px] opacity-30 uppercase mt-2">${i.domainName}</p>
-                    </div>
-                    <span class="font-bold font-syncopate text-base">${i.price + (i.domainType === 'own' ? 500 : 0)} PLN</span>
+                    `}
+                    <button onClick=${() => setOpen(!open)} className="w-16 h-16 bg-white text-black rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300">
+                        <i className="fa-solid fa-comment-dots text-2xl"></i>
+                    </button>
                 </div>
-            `).join('');
-            document.getElementById('checkout-modal').classList.remove('hidden');
-            document.body.classList.add('modal-open');
-        }
+            `;
+        };
 
-        function closeCheckout() { 
-            document.getElementById('checkout-modal').classList.add('hidden'); 
-            document.body.classList.remove('modal-open');
-        }
+        const App = () => {
+            return html`
+                <div className="px-8 max-w-7xl mx-auto">
+                    <!-- Nav -->
+                    <nav className="h-32 flex items-center justify-between border-b border-white/5">
+                        <div className="text-xl font-bold tracking-tighter">ZENITH.</div>
+                        <div className="hidden md:flex gap-12 text-[10px] font-bold uppercase tracking-[0.2em] opacity-40">
+                            <a href="#projects" className="hover:opacity-100 transition-opacity">Projekty</a>
+                            <a href="#pricing" className="hover:opacity-100 transition-opacity">Cennik</a>
+                            <a href="#contact" className="hover:opacity-100 transition-opacity">Kontakt</a>
+                        </div>
+                        <a href="#contact" className="px-6 py-2.5 bg-white text-black text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-neutral-200 transition-colors">Start</a>
+                    </nav>
 
-        function processPayment() {
-            const email = document.getElementById('customer-email').value;
-            if(!email.includes('@')) return alert("Wprowadź poprawny adres e-mail!");
-            
-            const btn = document.getElementById('pay-btn');
-            btn.innerText = "AUTORYZACJA..."; btn.disabled = true;
-            setTimeout(() => {
-                document.getElementById('payment-form').classList.add('hidden');
-                document.getElementById('success-view').classList.remove('hidden');
-                cart = []; updateCartUI();
-            }, 3500);
-        }
+                    <!-- Hero -->
+                    <section className="py-32 md:py-52 flex flex-col items-center text-center reveal">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.4em] opacity-30 mb-8">Digital Artisan</span>
+                        <h1 className="text-6xl md:text-9xl font-bold tracking-tighter mb-12 text-gradient">
+                            Koduję <br /> Wizje.
+                        </h1>
+                        <p className="max-w-xl text-lg md:text-xl text-white/40 leading-relaxed mb-16">
+                            Nazywam się <span className="text-white">${USER_NAME}</span>. Tworzę bezkompromisowe produkty cyfrowe, które łączą formę z funkcją w idealnej harmonii.
+                        </p>
+                        <div className="flex gap-6">
+                            <a href="#projects" className="px-10 py-5 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform">Moje Prace</a>
+                            <a href="#contact" className="px-10 py-5 border border-white/10 rounded-full font-bold hover:bg-white/5 transition-all">Kontakt</a>
+                        </div>
+                    </section>
 
-        document.addEventListener('DOMContentLoaded', () => { 
-            AOS.init({ once: true, duration: 1200, easing: 'ease-out-cubic' }); 
-            renderProjects(); 
-        });
+                    <!-- Projects -->
+                    <section id="projects" className="py-32 reveal" style=${{ animationDelay: '0.2s' }}>
+                        <div className="flex justify-between items-end mb-20">
+                            <div>
+                                <h2 className="text-4xl font-bold mb-4">Wybrane Realizacje</h2>
+                                <p className="opacity-40">Portfolio najbardziej wymagających projektów.</p>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            ${PROJECTS.map(p => html`
+                                <${GlassCard} key=${p.id} className="p-0 overflow-hidden flex flex-col">
+                                    <div className="h-64 overflow-hidden">
+                                        <img src=${p.img} className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110" />
+                                    </div>
+                                    <div className="p-8">
+                                        <div className="flex gap-2 mb-4">
+                                            ${p.tags.map(t => html`<span key=${t} className="text-[9px] border border-white/10 px-2 py-0.5 rounded-full opacity-40">${t}</span>`)}
+                                        </div>
+                                        <h3 className="text-2xl font-bold mb-3">${p.title}</h3>
+                                        <p className="text-sm opacity-50 mb-8 leading-relaxed">${p.desc}</p>
+                                        <button className="text-[10px] font-bold uppercase tracking-widest border-b border-white/20 pb-1 group-hover:border-white transition-colors">Szczegóły</button>
+                                    </div>
+                                <//>
+                            `)}
+                        </div>
+                    </section>
+
+                    <!-- Opinions / Products (Merged in layout) -->
+                    <section className="py-32 grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
+                         <${GlassCard}>
+                            <h2 className="text-3xl font-bold mb-6">Moja Filozofia</h2>
+                            <p className="text-xl opacity-40 leading-relaxed italic">
+                                "Wierzę, że każda linia kodu to decyzja projektowa. Nie buduję stron – buduję doświadczenia, które zapadają w pamięć i napędzają biznes moich klientów."
+                            </p>
+                         <//>
+                         <${GlassCard} className="flex flex-col justify-center items-center text-center">
+                            <div className="text-5xl font-bold mb-2">5+</div>
+                            <div className="text-[10px] font-bold uppercase tracking-widest opacity-30">Lat Doświadczenia</div>
+                            <div className="h-px w-20 bg-white/10 my-6"></div>
+                            <div className="text-5xl font-bold mb-2">100%</div>
+                            <div className="text-[10px] font-bold uppercase tracking-widest opacity-30">Zadowolonych Klientów</div>
+                         <//>
+                    </section>
+
+                    <!-- Pricing -->
+                    <section id="pricing" className="py-32 reveal">
+                        <h2 className="text-center text-5xl font-bold mb-20 tracking-tight">Koszty Współpracy</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            ${PRICING.map(p => html`
+                                <${GlassCard} key=${p.name} className=${p.popular ? 'border-white/40 ring-1 ring-white/10' : ''}>
+                                    <div className="mb-8">
+                                        <h3 className="text-sm font-bold uppercase tracking-widest opacity-40 mb-2">${p.name}</h3>
+                                        <div className="text-4xl font-bold">${p.price}</div>
+                                    </div>
+                                    <div className="space-y-4 mb-12">
+                                        ${p.features.map(f => html`
+                                            <div key=${f} className="flex items-center gap-3 text-sm opacity-50">
+                                                <i className="fa-solid fa-check text-[10px]"></i>
+                                                ${f}
+                                            </div>
+                                        `)}
+                                    </div>
+                                    <button className="w-full py-4 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${p.popular ? 'bg-white text-black hover:bg-neutral-200' : 'border border-white/10 hover:bg-white/5'}">
+                                        Wybierz Plan
+                                    </button>
+                                <//>
+                            `)}
+                        </div>
+                    </section>
+
+                    <!-- Contact -->
+                    <section id="contact" className="py-52 reveal">
+                        <${GlassCard} className="text-center py-24">
+                            <h2 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">Zacznijmy Teraz.</h2>
+                            <p className="opacity-40 mb-16 text-lg">Twój projekt zasługuje na najlepsze wykonanie. Napisz do mnie.</p>
+                            <div className="flex flex-col md:flex-row justify-center gap-12 text-sm font-bold tracking-widest uppercase opacity-60">
+                                <a href="mailto:${CONTACT_INFO.email}" className="hover:opacity-100 transition-opacity"><i className="fa-solid fa-envelope mr-3"></i> ${CONTACT_INFO.email}</a>
+                                <span><i className="fa-solid fa-location-dot mr-3"></i> ${CONTACT_INFO.location}</span>
+                            </div>
+                        <//>
+                    </section>
+
+                    <!-- Footer -->
+                    <footer className="py-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 opacity-20 text-[10px] font-bold uppercase tracking-widest">
+                        <div>© ${new Date().getFullYear()} Alex Sterling</div>
+                        <div className="flex gap-8">
+                            <a href="#">Github</a>
+                            <a href="#">LinkedIn</a>
+                            <a href="#">Twitter</a>
+                        </div>
+                        <div>Built with Zenith Engine</div>
+                    </footer>
+
+                    <${Chatbot} />
+                </div>
+            `;
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(html`<${App} />`);
     </script>
 </body>
 </html>
