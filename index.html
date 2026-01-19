@@ -3,363 +3,748 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zenith Portfolio | Alex Sterling</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600;800&display=swap" rel="stylesheet">
+    <title>Fluxis Studio | Nowoczesny Design</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        /* --- ZMIENNE I RESET --- */
         :root {
-            --bg: #000000;
-            --fg: #ffffff;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary-orange: #FF6B00;
+            --dark-gray: #2D2D2D;
+            --light-gray: #F4F4F4;
+            --white: #FFFFFF;
+            --text-color: #333333;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--fg);
+        * {
             margin: 0;
-            overflow-x: hidden;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
             scroll-behavior: smooth;
         }
 
-        .glass {
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-radius: 2rem;
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        .glass-dark {
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+        /* --- TYPOGRAFIA --- */
+        h1, h2, h3 {
+            color: var(--dark-gray);
+            font-weight: 700;
+            line-height: 1.2;
         }
 
-        .text-gradient {
-            background: linear-gradient(180deg, #ffffff 0%, #444444 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        p { font-size: 1rem; color: #666; margin-bottom: 1.5rem; }
+
+        .text-orange { color: var(--primary-orange); }
+        .text-white { color: var(--white); }
+
+        /* --- ELEMENTY UI --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            letter-spacing: 1px;
         }
 
-        .rounded-full-important {
-            border-radius: 9999px !important;
+        .btn-primary {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 4px;
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
+            background-color: #e65c00;
         }
-        ::-webkit-scrollbar-track {
-            background: #000;
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #333;
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--dark-gray);
+        }
+
+        .section-padding {
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header span {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--primary-orange);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* --- NAWIGACJA (Glassmorphism) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-orange);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after { width: 100%; }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(45, 45, 45, 0.7), rgba(45, 45, 45, 0.8)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            /* <!-- ZMIEŃ POWYŻSZY LINK DO OBRAZU TŁA HERO --> */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- O NAS (Features) --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px;
             border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
         }
 
-        /* Animations */
-        @keyframes reveal {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--primary-orange);
         }
+
+        .icon-box {
+            font-size: 2rem;
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+        }
+
+        /* --- REALIZACJE (Gallery) --- */
+        .gallery-section {
+            background-color: var(--light-gray);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* <!-- ZMIEŃ OBRAZY W GALERII PONIŻEJ --> */
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 45, 45, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .overlay-text h3 { color: var(--white); font-size: 1.4rem; }
+        .overlay-text p { color: var(--primary-orange); margin: 0; font-weight: 600; }
+
+        /* --- OPINIE (Testimonials) --- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-left: 4px solid var(--primary-orange);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .client-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            background-color: #ddd;
+        }
+
+        .client-details h4 { font-size: 1rem; color: var(--dark-gray); }
+        .client-details span { font-size: 0.8rem; color: #888; }
+
+        /* --- KONTAKT --- */
+        .contact-section {
+            background-color: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h2 { color: var(--white); }
+        .contact-info p { color: #aaa; }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--primary-orange);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--white);
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #888;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        footer p { margin: 0; font-size: 0.9rem; color: #888; }
+
+        /* --- ANIMACJE (Reveal on Scroll) --- */
         .reveal {
-            animation: reveal 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSYWNOŚĆ --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .hamburger { display: block; }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background-color: var(--white);
+                flex-direction: column;
+                width: 80%;
+                height: 100vh;
+                padding: 40px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: 0.4s;
+            }
+
+            .nav-menu.active { right: 0; }
+
+            .hero-buttons { flex-direction: column; }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div id="root"></div>
 
-    <!-- Import Map for ESM Modules -->
-    <script type="importmap">
-    {
-      "imports": {
-        "react": "https://esm.sh/react@19.0.0",
-        "react-dom": "https://esm.sh/react-dom@19.0.0",
-        "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
-        "@google/genai": "https://esm.sh/@google/genai@1.37.0",
-        "htm": "https://esm.sh/htm@3.1.1"
-      }
-    }
-    </script>
-
-    <script type="module">
-        import React, { useState, useEffect, useRef } from 'react';
-        import { createRoot } from 'react-dom/client';
-        import htm from 'htm';
-        import { GoogleGenAI } from '@google/genai';
-
-        const html = htm.bind(React.createElement);
-
-        // --- KONFIGURACJA I DANE ---
-        const USER_NAME = "Alex Sterling";
-        const USER_TITLE = "Główny Programista Full-Stack i Projektant UI/UX";
-        
-        const CONTACT_INFO = {
-            email: "kontakt@alexsterling.pl",
-            phone: "+48 500 600 700",
-            location: "Warszawa, Polska",
-            github: "github.com/asterling",
-            linkedin: "linkedin.com/in/asterling"
-        };
-
-        const PROJECTS = [
-            {
-                id: "1",
-                title: "Platforma Nexus",
-                desc: "Ekosystem e-commerce nowej generacji z czasem reakcji poniżej 100ms.",
-                tags: ["Next.js", "Rust", "Tailwind"],
-                img: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "2",
-                title: "Aether Analytics",
-                desc: "Wizualizacja danych w czasie rzeczywistym dla instytucji finansowych.",
-                tags: ["React", "Go", "D3.js"],
-                img: "https://images.unsplash.com/photo-1551288049-bbda1825d71c?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "3",
-                title: "Solaris App",
-                desc: "Aplikacja mobilna do zarządzania inteligentnym domem.",
-                tags: ["React Native", "Node.js", "IoT"],
-                img: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=800&q=80"
-            }
-        ];
-
-        const PRICING = [
-            { name: "Wizytówka", price: "4 500 zł", features: ["1 Strona", "SEO", "Hosting", "Wsparcie 30 dni"] },
-            { name: "Biznes", price: "9 000 zł", features: ["Wielostronicowa", "CMS", "Animacje", "Wsparcie 60 dni"], popular: true },
-            { name: "Premium", price: "od 20 000 zł", features: ["Custom Web App", "Integracje API", "Kod na wyłączność", "Wsparcie 1 rok"] }
-        ];
-
-        const SYSTEM_PROMPT = `
-        Jesteś wirtualnym asystentem Alexa Sterlinga, eksperta od stron internetowych.
-        Twoim zadaniem jest pomoc klientom w zrozumieniu oferty Alexa.
-        
-        Dane:
-        - Imię: ${USER_NAME}
-        - Tytuł: ${USER_TITLE}
-        - Ceny: ${PRICING.map(p => `${p.name}: ${p.price}`).join(', ')}
-        - Kontakt: Email: ${CONTACT_INFO.email}, Telefon: ${CONTACT_INFO.phone}, Lokalizacja: ${CONTACT_INFO.location}
-        
-        Instrukcje:
-        1. Odpowiadaj zawsze po polsku.
-        2. Bądź profesjonalny, konkretny i minimalistyczny w wypowiedziach.
-        3. Jeśli ktoś pyta o ceny, wymień pakiety.
-        4. Jeśli ktoś chce zlecić projekt, skieruj go do sekcji kontakt lub podaj email.
-        5. Używaj formatowania Markdown (pogrubienia, listy).
-        `;
-
-        // --- KOMPONENTY ---
-
-        const GlassCard = ({ children, className = "", style = {} }) => html`
-            <div className="glass p-8 group transition-all duration-700 hover:bg-white/[0.05] hover:border-white/20 ${className}" style=${style}>
-                ${children}
+    <!-- NAWIGACJA -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Fluxis<span>Studio</span>.</a>
+            
+            <div class="hamburger" id="hamburger">
+                &#9776;
             </div>
-        `;
 
-        const Chatbot = () => {
-            const [open, setOpen] = useState(false);
-            const [msgs, setMsgs] = useState([{ role: 'model', content: "Witaj w Zenith. W czym mogę Ci dzisiaj pomóc?" }]);
-            const [input, setInput] = useState('');
-            const [loading, setLoading] = useState(false);
-            const scrollRef = useRef(null);
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#hero" class="nav-link">Start</a></li>
+                <li><a href="#about" class="nav-link">O nas</a></li>
+                <li><a href="#portfolio" class="nav-link">Realizacje</a></li>
+                <li><a href="#testimonials" class="nav-link">Opinie</a></li>
+                <li><a href="#contact" class="nav-link">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
 
-            useEffect(() => { scrollRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs]);
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="reveal">Nowoczesny Design Dla Twojego Biznesu</h1>
+            <p class="reveal">Tworzymy strategie i identyfikacje wizualne, które wyróżnią Twoją markę na tle konkurencji.</p>
+            <div class="hero-buttons reveal">
+                <a href="#contact" class="btn btn-primary">Darmowa Wycena</a>
+                <a href="#portfolio" class="btn btn-outline">Zobacz Portfolio</a>
+            </div>
+        </div>
+    </section>
 
-            const sendMessage = async () => {
-                if (!input.trim() || loading) return;
-                const userText = input;
-                setInput('');
-                setMsgs(prev => [...prev, { role: 'user', content: userText }]);
-                setLoading(true);
+    <!-- O NAS / USŁUGI -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Nasze Wartości</span>
+                <h2>Dlaczego warto wybrać nas?</h2>
+                <p>Łączymy kreatywność z analitycznym podejściem, aby dostarczać rozwiązania, które naprawdę sprzedają.</p>
+            </div>
 
-                try {
-                    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-                    const response = await ai.models.generateContent({
-                        model: 'gemini-3-flash-preview',
-                        contents: [
-                            ...msgs.map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.content }] })),
-                            { role: 'user', parts: [{ text: userText }] }
-                        ],
-                        config: { systemInstruction: SYSTEM_PROMPT }
-                    });
-                    setMsgs(prev => [...prev, { role: 'model', content: response.text }]);
-                } catch (e) {
-                    setMsgs(prev => [...prev, { role: 'model', content: "Przepraszam, wystąpił problem z połączeniem. Spróbuj później." }]);
-                } finally {
-                    setLoading(false);
+            <div class="features-grid">
+                <!-- Karta 1 -->
+                <div class="feature-card reveal">
+                    <div class="icon-box">&#9881;</div>
+                    <h3>Strategia</h3>
+                    <p>Nie tworzymy tylko ładnych obrazków. Budujemy kompleksowe strategie komunikacji dla Twojej marki.</p>
+                </div>
+                <!-- Karta 2 -->
+                <div class="feature-card reveal">
+                    <div class="icon-box">&#9998;</div>
+                    <h3>Design UI/UX</h3>
+                    <p>Projektujemy intuicyjne interfejsy stron internetowych i aplikacji, skupione na doświadczeniu użytkownika.</p>
+                </div>
+                <!-- Karta 3 -->
+                <div class="feature-card reveal">
+                    <div class="icon-box">&#128640;</div>
+                    <h3>Rozwój</h3>
+                    <p>Skalowalne rozwiązania technologiczne, które rosną razem z Twoim biznesem. HTML, CSS, JavaScript.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REALIZACJE / BANNERY -->
+    <section id="portfolio" class="section-padding gallery-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Portfolio</span>
+                <h2>Wybrane Projekty</h2>
+                <p>Zobacz, jak pomogliśmy innym firmom osiągnąć sukces w internecie.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Projekt 1 -->
+                <div class="gallery-item reveal">
+                    <!-- Zastąp URL poniżej swoim obrazem -->
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Projekt Branding" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="overlay-text">
+                            <h3>Rebranding FinTech</h3>
+                            <p>Identyfikacja Wizualna</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projekt 2 -->
+                <div class="gallery-item reveal">
+                    <!-- Zastąp URL poniżej swoim obrazem -->
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e0b7a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Strona WWW" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="overlay-text">
+                            <h3>E-commerce Beauty</h3>
+                            <p>Web Design</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projekt 3 -->
+                <div class="gallery-item reveal">
+                    <!-- Zastąp URL poniżej swoim obrazem -->
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Marketing" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="overlay-text">
+                            <h3>Kampania Social</h3>
+                            <p>Marketing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projekt 4 -->
+                <div class="gallery-item reveal">
+                    <!-- Zastąp URL poniżej swoim obrazem -->
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="App Design" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="overlay-text">
+                            <h3>Aplikacja Mobilna</h3>
+                            <p>UX Design</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Projekt 5 -->
+                 <div class="gallery-item reveal">
+                    <!-- Zastąp URL poniżej swoim obrazem -->
+                    <img src="https://images.unsplash.com/photo-1493421419110-74f4e21bec70?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Fotografia" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="overlay-text">
+                            <h3>Sesja Produktowa</h3>
+                            <p>Fotografia</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Projekt 6 -->
+                 <div class="gallery-item reveal">
+                    <!-- Zastąp URL poniżej swoim obrazem -->
+                    <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Web Development" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="overlay-text">
+                            <h3>Portal Korporacyjny</h3>
+                            <p>Development</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPINIE KLIENTÓW -->
+    <section id="testimonials" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Rekomendacje</span>
+                <h2>Co mówią nasi klienci?</h2>
+            </div>
+
+            <div class="testimonial-grid">
+                <!-- Opinia 1 -->
+                <div class="testimonial-card reveal">
+                    <p>"Współpraca z Fluxis Studio to czysta przyjemność. Zrozumieli naszą wizję od pierwszego spotkania i dostarczyli projekt przewyższający oczekiwania."</p>
+                    <div class="client-info">
+                        <!-- Zastąp zdjęcie -->
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Klient" class="client-img">
+                        <div class="client-details">
+                            <h4>Anna Kowalska</h4>
+                            <span>CEO, GreenEnergy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opinia 2 -->
+                <div class="testimonial-card reveal">
+                    <p>"Profesjonalizm na każdym etapie. Nowa strona internetowa zwiększyła naszą konwersję o 150% w pierwszym miesiącu."</p>
+                    <div class="client-info">
+                        <!-- Zastąp zdjęcie -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Klient" class="client-img">
+                        <div class="client-details">
+                            <h4>Piotr Nowak</h4>
+                            <span>Dyrektor Marketingu, TechSolutions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opinia 3 -->
+                <div class="testimonial-card reveal">
+                    <p>"Szukaliśmy agencji, która odświeży nasz wizerunek. Fluxis zaproponowało odważne, nowoczesne rozwiązania. Polecam!"</p>
+                    <div class="client-info">
+                        <!-- Zastąp zdjęcie -->
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Klient" class="client-img">
+                        <div class="client-details">
+                            <h4>Marta Wiśniewska</h4>
+                            <span>Właścicielka, MW Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="contact-container">
+                
+                <div class="contact-info reveal">
+                    <span>Zacznijmy projekt</span>
+                    <h2>Skontaktuj się z nami</h2>
+                    <p>Masz pomysł na projekt? Chcesz odświeżyć wizerunek swojej firmy? Napisz do nas, a przygotujemy indywidualną ofertę.</p>
+                    <br>
+                    <div class="info-item">
+                        <div class="info-icon">&#9993;</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>kontakt@fluxis-studio.pl</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">&#9742;</div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>+48 123 456 789</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">&#128205;</div>
+                        <div>
+                            <h4>Biuro</h4>
+                            <p>ul. Marszałkowska 1, Warszawa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal">
+                    <form onsubmit="event.preventDefault(); alert('Dziękujemy za wiadomość! Odezwiemy się wkrótce.');">
+                        <input type="text" placeholder="Twoje Imię" required>
+                        <input type="email" placeholder="Twój Adres Email" required>
+                        <textarea rows="5" placeholder="Treść Wiadomości" required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Wyślij Wiadomość</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <a href="#" class="logo" style="font-size: 1.2rem; color: #fff;">Fluxis<span>Studio</span>.</a>
+            <br><br>
+            <p>&copy; 2023 Fluxis Studio. Wszelkie prawa zastrzeżone.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Polityka Prywatności | Regulamin</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Zmiana tła nawigacji podczas przewijania (Scroll Effect)
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Menu Mobilne (Hamburger Toggle)
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Zamknij menu po kliknięciu w link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // 3. Animacje "Reveal on Scroll" (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Opcjonalnie: przestań obserwować po animacji
+                    // observer.unobserve(entry.target); 
                 }
-            };
+            });
+        }, {
+            root: null,
+            threshold: 0.15, // Uruchom gdy 15% elementu jest widoczne
+            rootMargin: "0px 0px -50px 0px"
+        });
 
-            return html`
-                <div className="fixed bottom-8 right-8 z-50 flex flex-col items-end">
-                    ${open && html`
-                        <div className="mb-6 w-80 sm:w-[400px] h-[500px] glass-dark rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-10">
-                            <div className="p-6 border-b border-white/5 flex justify-between items-center">
-                                <span className="font-bold text-xs uppercase tracking-widest opacity-40">Asystent Zenith</span>
-                                <button onClick=${() => setOpen(false)} className="opacity-40 hover:opacity-100"><i className="fa-solid fa-xmark"></i></button>
-                            </div>
-                            <div className="flex-1 overflow-y-auto p-6 space-y-4">
-                                ${msgs.map((m, i) => html`
-                                    <div key=${i} className="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
-                                        <div className="max-w-[85%] p-4 rounded-[1.5rem] text-sm leading-relaxed ${m.role === 'user' ? 'bg-white text-black' : 'bg-white/5 border border-white/10'}">
-                                            ${m.content}
-                                        </div>
-                                    </div>
-                                `)}
-                                ${loading && html`<div className="text-xs opacity-30 animate-pulse">Zenith myśli...</div>`}
-                                <div ref=${scrollRef}></div>
-                            </div>
-                            <div className="p-4 border-t border-white/5">
-                                <div className="flex gap-2">
-                                    <input value=${input} onChange=${e => setInput(e.target.value)} onKeyPress=${e => e.key === 'Enter' && sendMessage()} placeholder="Zadaj pytanie..." className="flex-1 bg-white/5 border border-white/10 rounded-full px-5 py-3 text-sm focus:outline-none focus:border-white/30" />
-                                    <button onClick=${sendMessage} className="w-11 h-11 bg-white text-black rounded-full flex items-center justify-center hover:scale-105 transition-transform"><i className="fa-solid fa-arrow-up"></i></button>
-                                </div>
-                            </div>
-                        </div>
-                    `}
-                    <button onClick=${() => setOpen(!open)} className="w-16 h-16 bg-white text-black rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300">
-                        <i className="fa-solid fa-comment-dots text-2xl"></i>
-                    </button>
-                </div>
-            `;
-        };
-
-        const App = () => {
-            return html`
-                <div className="px-8 max-w-7xl mx-auto">
-                    <!-- Nav -->
-                    <nav className="h-32 flex items-center justify-between border-b border-white/5">
-                        <div className="text-xl font-bold tracking-tighter">ZENITH.</div>
-                        <div className="hidden md:flex gap-12 text-[10px] font-bold uppercase tracking-[0.2em] opacity-40">
-                            <a href="#projects" className="hover:opacity-100 transition-opacity">Projekty</a>
-                            <a href="#pricing" className="hover:opacity-100 transition-opacity">Cennik</a>
-                            <a href="#contact" className="hover:opacity-100 transition-opacity">Kontakt</a>
-                        </div>
-                        <a href="#contact" className="px-6 py-2.5 bg-white text-black text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-neutral-200 transition-colors">Start</a>
-                    </nav>
-
-                    <!-- Hero -->
-                    <section className="py-32 md:py-52 flex flex-col items-center text-center reveal">
-                        <span className="text-[10px] font-bold uppercase tracking-[0.4em] opacity-30 mb-8">Digital Artisan</span>
-                        <h1 className="text-6xl md:text-9xl font-bold tracking-tighter mb-12 text-gradient">
-                            Koduję <br /> Wizje.
-                        </h1>
-                        <p className="max-w-xl text-lg md:text-xl text-white/40 leading-relaxed mb-16">
-                            Nazywam się <span className="text-white">${USER_NAME}</span>. Tworzę bezkompromisowe produkty cyfrowe, które łączą formę z funkcją w idealnej harmonii.
-                        </p>
-                        <div className="flex gap-6">
-                            <a href="#projects" className="px-10 py-5 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform">Moje Prace</a>
-                            <a href="#contact" className="px-10 py-5 border border-white/10 rounded-full font-bold hover:bg-white/5 transition-all">Kontakt</a>
-                        </div>
-                    </section>
-
-                    <!-- Projects -->
-                    <section id="projects" className="py-32 reveal" style=${{ animationDelay: '0.2s' }}>
-                        <div className="flex justify-between items-end mb-20">
-                            <div>
-                                <h2 className="text-4xl font-bold mb-4">Wybrane Realizacje</h2>
-                                <p className="opacity-40">Portfolio najbardziej wymagających projektów.</p>
-                            </div>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            ${PROJECTS.map(p => html`
-                                <${GlassCard} key=${p.id} className="p-0 overflow-hidden flex flex-col">
-                                    <div className="h-64 overflow-hidden">
-                                        <img src=${p.img} className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110" />
-                                    </div>
-                                    <div className="p-8">
-                                        <div className="flex gap-2 mb-4">
-                                            ${p.tags.map(t => html`<span key=${t} className="text-[9px] border border-white/10 px-2 py-0.5 rounded-full opacity-40">${t}</span>`)}
-                                        </div>
-                                        <h3 className="text-2xl font-bold mb-3">${p.title}</h3>
-                                        <p className="text-sm opacity-50 mb-8 leading-relaxed">${p.desc}</p>
-                                        <button className="text-[10px] font-bold uppercase tracking-widest border-b border-white/20 pb-1 group-hover:border-white transition-colors">Szczegóły</button>
-                                    </div>
-                                <//>
-                            `)}
-                        </div>
-                    </section>
-
-                    <!-- Opinions / Products (Merged in layout) -->
-                    <section className="py-32 grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
-                         <${GlassCard}>
-                            <h2 className="text-3xl font-bold mb-6">Moja Filozofia</h2>
-                            <p className="text-xl opacity-40 leading-relaxed italic">
-                                "Wierzę, że każda linia kodu to decyzja projektowa. Nie buduję stron – buduję doświadczenia, które zapadają w pamięć i napędzają biznes moich klientów."
-                            </p>
-                         <//>
-                         <${GlassCard} className="flex flex-col justify-center items-center text-center">
-                            <div className="text-5xl font-bold mb-2">5+</div>
-                            <div className="text-[10px] font-bold uppercase tracking-widest opacity-30">Lat Doświadczenia</div>
-                            <div className="h-px w-20 bg-white/10 my-6"></div>
-                            <div className="text-5xl font-bold mb-2">100%</div>
-                            <div className="text-[10px] font-bold uppercase tracking-widest opacity-30">Zadowolonych Klientów</div>
-                         <//>
-                    </section>
-
-                    <!-- Pricing -->
-                    <section id="pricing" className="py-32 reveal">
-                        <h2 className="text-center text-5xl font-bold mb-20 tracking-tight">Koszty Współpracy</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            ${PRICING.map(p => html`
-                                <${GlassCard} key=${p.name} className=${p.popular ? 'border-white/40 ring-1 ring-white/10' : ''}>
-                                    <div className="mb-8">
-                                        <h3 className="text-sm font-bold uppercase tracking-widest opacity-40 mb-2">${p.name}</h3>
-                                        <div className="text-4xl font-bold">${p.price}</div>
-                                    </div>
-                                    <div className="space-y-4 mb-12">
-                                        ${p.features.map(f => html`
-                                            <div key=${f} className="flex items-center gap-3 text-sm opacity-50">
-                                                <i className="fa-solid fa-check text-[10px]"></i>
-                                                ${f}
-                                            </div>
-                                        `)}
-                                    </div>
-                                    <button className="w-full py-4 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${p.popular ? 'bg-white text-black hover:bg-neutral-200' : 'border border-white/10 hover:bg-white/5'}">
-                                        Wybierz Plan
-                                    </button>
-                                <//>
-                            `)}
-                        </div>
-                    </section>
-
-                    <!-- Contact -->
-                    <section id="contact" className="py-52 reveal">
-                        <${GlassCard} className="text-center py-24">
-                            <h2 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">Zacznijmy Teraz.</h2>
-                            <p className="opacity-40 mb-16 text-lg">Twój projekt zasługuje na najlepsze wykonanie. Napisz do mnie.</p>
-                            <div className="flex flex-col md:flex-row justify-center gap-12 text-sm font-bold tracking-widest uppercase opacity-60">
-                                <a href="mailto:${CONTACT_INFO.email}" className="hover:opacity-100 transition-opacity"><i className="fa-solid fa-envelope mr-3"></i> ${CONTACT_INFO.email}</a>
-                                <span><i className="fa-solid fa-location-dot mr-3"></i> ${CONTACT_INFO.location}</span>
-                            </div>
-                        <//>
-                    </section>
-
-                    <!-- Footer -->
-                    <footer className="py-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 opacity-20 text-[10px] font-bold uppercase tracking-widest">
-                        <div>© ${new Date().getFullYear()} Alex Sterling</div>
-                        <div className="flex gap-8">
-                            <a href="#">Github</a>
-                            <a href="#">LinkedIn</a>
-                            <a href="#">Twitter</a>
-                        </div>
-                        <div>Built with Zenith Engine</div>
-                    </footer>
-
-                    <${Chatbot} />
-                </div>
-            `;
-        };
-
-        const root = createRoot(document.getElementById('root'));
-        root.render(html`<${App} />`);
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
     </script>
 </body>
 </html>
